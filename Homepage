@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>YouTic – Ticket Sales in Your Hands</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --accent: #0b63f6;
+      --line: #e5e7eb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Simple layout */
+    .shell { max-width: 960px; margin: 0 auto; padding: 16px 20px 40px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .logo small {
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+    }
+    .tab {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .tab.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .tab:hover {
+      border-color: var(--line);
+    }
+
+    /* Main */
+    main { display: grid; gap: 24px; }
+
+    .intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .tickets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .ticket {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 14px 14px 12px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+    .ticket-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .ticket-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .ticket-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .price {
+      font-weight: 700;
+    }
+    .action {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Header: simple logo + two tabs -->
+    <header>
+      <div class="nav">
+        <div class="logo">
+          YouTic
+          <small>Ticket Sales in Your Hands</small>
+        </div>
+        <nav class="tabs" aria-label="Primary">
+          <a href="#buy" class="tab active">Buy</a>
+          <a href="#sell" class="tab">Sell</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Minimal intro: site as a “vehicle”, nothing flashy -->
+      <section class="intro">
+        <p>
+          YouTic is a simple place for people to buy and sell tickets with each
+          other. No clutter, no noise — just listings, prices, and a way to
+          complete the deal.
+        </p>
+      </section>
+
+      <!-- Hot tickets near you -->
+      <section id="buy">
+        <div class="pill">Hot tickets near you</div>
+        <h2 class="section-title">What people around you are selling</h2>
+
+        <div class="tickets">
+          <!-- Example cards – replace with real data -->
+          <article class="ticket">
+            <div class="ticket-title">The Weekend Tour</div>
+            <div class="ticket-meta">Tonight · Downtown Arena · Section 112</div>
+            <div class="ticket-bottom">
+              <span class="price">$120 / seat</span>
+              <span class="action">View listing →</span>
+            </div>
+          </article>
+
+          <article class="ticket">
+            <div class="ticket-title">Giants vs. Eagles</div>
+            <div class="ticket-meta">Sunday · MetLife Stadium · Row 18</div>
+            <div class="ticket-bottom">
+              <span class="price">$95 / seat</span>
+              <span class="action">View listing →</span>
+            </div>
+          </article>
+
+          <article class="ticket">
+            <div class="ticket-title">City Music Festival – 3-Day Pass</div>
+            <div class="ticket-meta">Next weekend · Riverfront Park</div>
+            <div class="ticket-bottom">
+              <span class="price">$210 / pass</span>
+              <span class="action">View listing →</span>
+            </div>
+          </article>
+
+          <article class="ticket">
+            <div class="ticket-title">Broadway: Hamilton</div>
+            <div class="ticket-meta">Fri 7:30 PM · Orchestra Right</div>
+            <div class="ticket-bottom">
+              <span class="price">$160 / seat</span>
+              <span class="action">View listing →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sell tab content (very minimal) -->
+      <section id="sell">
+        <div style="margin-top: 30px;">
+          <div class="pill">Sell quickly</div>
+          <h2 class="section-title">Have a ticket you can’t use?</h2>
+          <p class="intro">
+            Snap a photo, set your price, and publish. Buyers contact you
+            directly through YouTic. Once it’s transferred, you get paid.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built to stay out of the way — YouTic is just here so the tickets can move.
+    </footer>
+  </div>
+</body>
+</html>
